@@ -310,6 +310,8 @@ PATCHES=(
 
 	# bug #971474
 	"${FILESDIR}/${PN}-25.2.7.2-skia-clang22.patch"
+
+	"${FILESDIR}/${PN}-25.2.7.2-clang-fix.patch"
 )
 
 _check_reqs() {
