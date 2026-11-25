@@ -1,0 +1,267 @@
+--- a/package/inc/ZipFile.hxx
++++ b/package/inc/ZipFile.hxx
+@@ -32,6 +32,7 @@
+ #include <optional>
+ #include <span>
+ #include <unordered_set>
++#include <vector>
+ 
+ class MemoryByteGrabber;
+ namespace com::sun::star {
+--- a/package/source/xstor/owriteablestream.cxx
++++ b/package/source/xstor/owriteablestream.cxx
+@@ -21,6 +21,7 @@
+ 
+ #include <cassert>
+ #include <memory>
++#include <iterator>
+ #include <sal/log.hxx>
+ 
+ #include <com/sun/star/packages/NoEncryptionException.hpp>
+--- a/package/source/xstor/ocompinstream.cxx
++++ b/package/source/xstor/ocompinstream.cxx
+@@ -26,6 +26,7 @@
+ #include <osl/diagnose.h>
+ #include <sal/log.hxx>
+ #include <utility>
++#include <iterator>
+ 
+ #include "owriteablestream.hxx"
+ 
+--- a/package/source/xstor/xstorage.cxx
++++ b/package/source/xstor/xstorage.cxx
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include <memory>
++#include <iterator>
+ #include <sal/config.h>
+ #include <sal/log.hxx>
+ 
+--- a/i18npool/source/localedata/localedata.cxx
++++ b/i18npool/source/localedata/localedata.cxx
+@@ -20,6 +20,7 @@
+ #include <memory>
+ #include <mutex>
+ #include <string_view>
++#include <iterator>
+ #include <com/sun/star/beans/PropertyValue.hpp>
+ #include <com/sun/star/container/XIndexAccess.hpp>
+ #include <com/sun/star/lang/IndexOutOfBoundsException.hpp>
+--- a/i18npool/source/numberformatcode/numberformatcode.cxx
++++ b/i18npool/source/numberformatcode/numberformatcode.cxx
+@@ -17,6 +17,8 @@
+  *   the License at http://www.apache.org/licenses/LICENSE-2.0 .
+  */
+ 
++#include <iterator>
++
+ #include <numberformatcode.hxx>
+ #include <com/sun/star/i18n/KNumberFormatUsage.hpp>
+ #include <com/sun/star/i18n/KNumberFormatType.hpp>
+--- a/stoc/source/simpleregistry/simpleregistry.cxx
++++ b/stoc/source/simpleregistry/simpleregistry.cxx
+@@ -24,6 +24,7 @@
+ #include <optional>
+ #include <utility>
+ #include <vector>
++#include <iterator>
+ 
+ #include <com/sun/star/lang/XServiceInfo.hpp>
+ #include <com/sun/star/registry/InvalidRegistryException.hpp>
+--- a/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
++++ b/i18npool/source/transliteration/ignoreDiacritics_CTL.cxx
+@@ -11,6 +11,7 @@
+ #include <rtl/ustrbuf.hxx>
+ #include <transliteration_Ignore.hxx>
+ #include <unicode/translit.h>
++#include <iterator>
+
+ namespace i18npool {
+
+--- a/xmloff/source/chart/SchXMLParagraphContext.hxx
++++ b/xmloff/source/chart/SchXMLParagraphContext.hxx
+@@ -21,6 +21,8 @@
+ #include <xmloff/xmlictxt.hxx>
+ #include <rtl/ustring.hxx>
+ #include <rtl/ustrbuf.hxx>
++#include <vector>
++#include <utility>
+
+ namespace com::sun::star::xml::sax {
+         class XAttributeList;
+--- a/xmloff/source/core/fasttokenhandler.cxx
++++ b/xmloff/source/core/fasttokenhandler.cxx
+@@ -11,6 +11,8 @@
+
+ #include <xmloff/token/tokens.hxx>
+
++#include <iterator>
++
+ namespace xmloff {
+
+ namespace {
+--- a/include/xmloff/GradientStyle.hxx
++++ b/include/xmloff/GradientStyle.hxx
+@@ -25,6 +25,8 @@
+ #include <rtl/ustring.hxx>
+ #include <xmloff/xmlictxt.hxx>
+
++#include <vector>
++
+ class SvXMLImport;
+ class SvXMLExport;
+ namespace com::sun::star {
+--- a/fpicker/source/office/contentenumeration.hxx
++++ b/fpicker/source/office/contentenumeration.hxx
+@@ -30,6 +30,8 @@
+ #include <rtl/ustring.hxx>
+ #include <tools/datetime.hxx>
+ #include <utility>
++#include <vector>
++#include <string_view>
+
+ namespace svt
+ {
+--- a/linguistic/source/misc2.cxx
++++ b/linguistic/source/misc2.cxx
+@@ -20,6 +20,9 @@
+ #include <sal/config.h>
+
+ #include <string_view>
++#include <algorithm>
++#include <iterator>
++#include <vector>
+
+ #include <tools/urlobj.hxx>
+ #include <ucbhelper/content.hxx>
+--- a/linguistic/source/misc.cxx
++++ b/linguistic/source/misc.cxx
+@@ -19,6 +19,10 @@
+
+ #include <memory>
+ #include <optional>
++#include <iterator>
++#include <algorithm>
++#include <string_view>
++#include <vector>
+ #include <sal/log.hxx>
+ #include <svl/lngmisc.hxx>
+ #include <ucbhelper/content.hxx>
+--- a/linguistic/source/spelldsp.cxx
++++ b/linguistic/source/spelldsp.cxx
+@@ -33,6 +33,10 @@
+ #include <sal/log.hxx>
+
+ #include <vector>
++#include <iterator>
++#include <algorithm>
++#include <utility>
++#include <memory>
+
+ #include "spelldsp.hxx"
+ #include <linguistic/spelldta.hxx>
+--- a/linguistic/source/thesdsp.cxx
++++ b/linguistic/source/thesdsp.cxx
+@@ -32,6 +32,12 @@
+ #include "thesdsp.hxx"
+ #include <linguistic/misc.hxx>
+
++#include <iterator>
++#include <algorithm>
++#include <vector>
++#include <utility>
++#include <memory>
++
+ using namespace osl;
+ using namespace com::sun::star;
+ using namespace com::sun::star::beans;
+--- a/accessibility/source/standard/vclxaccessibleradiobutton.cxx
++++ b/accessibility/source/standard/vclxaccessibleradiobutton.cxx
+@@ -36,6 +36,10 @@
+ #include <vcl/event.hxx>
+ #include <vcl/vclevent.hxx>
+
++#include <iterator>
++#include <vector>
++#include <algorithm>
++
+ using namespace ::com::sun::star;
+ using namespace ::com::sun::star::uno;
+ using namespace ::com::sun::star::lang;
+--- a/basic/source/comp/buffer.cxx
++++ b/basic/source/comp/buffer.cxx
+@@ -20,6 +20,9 @@
+ #include <buffer.hxx>
+ #include <basic/sberrors.hxx>
+
++#include <cstddef>
++#include <iterator>
++
+ namespace
+ {
+ const sal_uInt32 UP_LIMIT=0xFFFFFF00;
+--- a/sfx2/source/sidebar/ResourceManager.cxx
++++ b/sfx2/source/sidebar/ResourceManager.cxx
+@@ -41,6 +41,11 @@
+ #include <com/sun/star/ui/XUpdateModel.hpp>
+
+ #include <map>
++#include <set>
++#include <iterator>
++#include <vector>
++#include <utility>
++#include <memory>
+
+ using namespace css;
+ using namespace css::uno;
+--- a/scripting/source/vbaevents/eventhelper.cxx
++++ b/scripting/source/vbaevents/eventhelper.cxx
+@@ -70,6 +70,11 @@
+
+ #include <vector>
+ #include <unordered_map>
++#include <iterator>
++#include <string_view>
++#include <utility>
++#include <mutex>
++#include <memory>
+
+ using namespace ::com::sun::star;
+ using namespace ::com::sun::star::script;
+--- a/oox/source/token/tokenmap.cxx
++++ b/oox/source/token/tokenmap.cxx
+@@ -20,6 +20,10 @@
+ #include <sal/config.h>
+
+ #include <array>
++#include <iterator>
++#include <string_view>
++#include <algorithm>
++#include <cstddef>
+
+ #include <oox/token/tokenmap.hxx>
+
+--- a/sc/inc/broadcast.hxx
++++ b/sc/inc/broadcast.hxx
+@@ -14,6 +14,7 @@
+ #include <map>
+ #include <variant>
+ #include <ostream>
++#include <vector>
+
+ class ScFormulaCell;
+ class SvtListener;
+--- a/sw/source/ui/vba/vbavariables.cxx
++++ b/sw/source/ui/vba/vbavariables.cxx
+@@ -21,6 +21,10 @@
+ #include <com/sun/star/beans/XPropertyContainer.hpp>
+ #include <com/sun/star/beans/PropertyAttribute.hpp>
+
++#include <iterator>
++#include <algorithm>
++#include <utility>
++
+ using namespace ::ooo::vba;
+ using namespace ::com::sun::star;
+
