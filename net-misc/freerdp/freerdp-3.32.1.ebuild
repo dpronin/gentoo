@@ -112,6 +112,10 @@ RDEPEND="${COMMON_DEPEND}
 	smartcard? ( app-crypt/p11-kit )
 "
 
+PATCHES=(
+	"${FILESDIR}/${P}-std-free-in-cstdlib.patch"
+)
+
 option() {
 	usex "$1" ON OFF
 }
