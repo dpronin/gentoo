@@ -1,0 +1,78 @@
+--- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupJoinPayloadInternal.cpp
++++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupJoinPayloadInternal.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include "third-party/json11.hpp"
+ #include <sstream>
++#include <iterator>
+ 
+ namespace tgcalls {
+ 
+--- a/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
++++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/GroupInstanceCustomImpl.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <memory>
+ #include <iomanip>
++#include <iterator>
+ 
+ #include "Instance.h"
+ #include "VideoCaptureInterfaceImpl.h"
+--- a/Telegram/ThirdParty/tgcalls/tgcalls/group/AudioStreamingPartInternal.cpp
++++ b/Telegram/ThirdParty/tgcalls/tgcalls/group/AudioStreamingPartInternal.cpp
+@@ -13,6 +13,7 @@
+ #include <bitset>
+ #include <set>
+ #include <map>
++#include <iterator>
+ 
+ namespace tgcalls {
+ 
+--- a/Telegram/SourceFiles/storage/file_download_web.cpp
++++ b/Telegram/SourceFiles/storage/file_download_web.cpp
+@@ -5,6 +5,9 @@
+ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
++
++#include <iterator>
++
+ #include "storage/file_download_web.h"
+ 
+ #include "storage/cache/storage_cache_types.h"
+--- a/Telegram/SourceFiles/info/media/info_media_list_widget.cpp
++++ b/Telegram/SourceFiles/info/media/info_media_list_widget.cpp
+@@ -5,6 +5,9 @@
+ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
++
++#include <iterator>
++
+ #include "info/media/info_media_list_widget.h"
+ 
+ #include "info/global_media/info_global_media_provider.h"
+--- a/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
++++ b/Telegram/SourceFiles/history/view/history_view_list_widget.cpp
+@@ -5,6 +5,9 @@
+ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
++
++#include <iterator>
++
+ #include "history/view/history_view_list_widget.h"
+ 
+ #include "history/view/history_view_about_view.h"
+--- a/Telegram/SourceFiles/boxes/star_gift_preview_box.cpp
++++ b/Telegram/SourceFiles/boxes/star_gift_preview_box.cpp
+@@ -5,6 +5,9 @@
+ For license and copyright information please follow this link:
+ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
+ */
++
++#include <iterator>
++
+ #include "boxes/star_gift_preview_box.h"
+ 
+ #include "base/random.h"
