@@ -49,6 +49,8 @@ BDEPEND="
 PATCHES=(
 	"${FILESDIR}/${PN}-1.1.1-nostrip.patch"
 	"${FILESDIR}/${PN}-1.2.8-lua.patch"
+	"${FILESDIR}/${PN}-1.2.8-clang-23.patch"
+	"${FILESDIR}/${PN}-1.3.4-clang-23.patch"
 )
 
 src_configure() {

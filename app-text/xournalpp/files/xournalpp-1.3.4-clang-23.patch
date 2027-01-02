@@ -1,0 +1,11 @@
+--- a/src/core/gui/dialog/XojOpenDlg.h
++++ b/src/core/gui/dialog/XojOpenDlg.h
+@@ -12,6 +12,8 @@
+ #pragma once
+ 
+ #include <functional>
++#include <vector>
++#include <string>
+ 
+ #include <gtk/gtk.h>  // for GtkWindow
+ 
