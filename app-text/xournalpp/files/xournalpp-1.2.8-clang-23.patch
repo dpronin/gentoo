@@ -1,0 +1,50 @@
+--- a/src/core/audio/AudioQueue.h
++++ b/src/core/audio/AudioQueue.h
+@@ -17,6 +17,7 @@
+ #include <deque>
+ #include <limits>
+ #include <mutex>
++#include <iterator>
+ 
+ template <typename T>
+ class AudioQueue {
+--- a/src/util/include/util/Util.h
++++ a/src/util/include/util/Util.h
+@@ -15,6 +15,7 @@
+ #include <functional>  // for function
+ #include <limits>      // for numeric_limits
+ #include <utility>
++#include <vector>
+ 
+ #include <cairo.h>    // for cairo_t
+ #include <glib.h>     // for G_PRIORITY_DEFAULT_IDLE, gboolean, gchar, gint
+--- a/src/util/include/util/TinyVector.h
++++ b/src/util/include/util/TinyVector.h
+@@ -19,6 +19,7 @@
+ #include <memory>
+ #include <type_traits>
+ #include <utility>
++#include <new>
+ 
+ #include "BasePointerIterator.h"
+ 
+--- a/src/util/include/util/raii/CLibrariesSPtr.h
++++ b/src/util/include/util/raii/CLibrariesSPtr.h
+@@ -12,6 +12,7 @@
+ #pragma once
+ 
+ #include <utility>
++#include <cstddef>
+ 
+ namespace xoj::util {
+ /**
+--- a/src/core/model/Document.cpp
++++ b/src/core/model/Document.cpp
+@@ -9,6 +9,7 @@
+ #include <string>  // for string
+ #include <string_view>
+ #include <utility>  // for move, pair
++#include <locale>
+ 
+ #include <glib-object.h>  // for g_object_unref, G_TYPE_...
+ 
